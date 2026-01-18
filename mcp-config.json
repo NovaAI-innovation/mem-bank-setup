@@ -1,0 +1,13 @@
+"allpepper-memory-bank": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@allpepper/memory-bank-mcp"
+    ],
+    "env": {
+      "MEMORY_BANK_ROOT": "C:\\Users\\{USERNAME}\\Documents\\Memory-Bank"
+    }
+  }
+
+
+  **make sure to replace {USERNAME} with the actual username and create the Memory-Bank folder in the Documents folder**

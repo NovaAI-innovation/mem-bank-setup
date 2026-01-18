@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+# Memory Bank Usage Rules
+
+This project utilizes the `allpepper-memory-bank` MCP server to persist knowledge, architectural decisions, and project state across sessions. You must use these tools to maintain a continuous stream of context.
+
+## Available Tools
+
+- `list_projects`: Lists all available memory bank projects.
+- `list_project_files`: Lists files within a specific project's memory bank.
+- `memory_bank_read`: Reads the content of a specific memory file.
+- `memory_bank_write`: Creates a NEW memory file for a project.
+- `memory_bank_update`: Updates an EXISTING memory file.
+
+## Workflow Rules
+
+### 1. Context Retrieval (Start of Task)
+Before beginning any complex task or if the current context is ambiguous:
+1.  Check for existing memory banks using `list_projects`.
+2.  If a relevant project exists, list its files using `list_project_files`.
+3.  Read key context files (e.g., `activeContext.md`, `systemPatterns.md`, `projectBrief.md`) using `memory_bank_read` to ground your understanding.
+
+### 2. Context Persistence (End of Task/Key Decisions)
+When you complete a task, make a significant architectural decision, or uncover new constraints:
+1.  Update the relevant memory files using `memory_bank_update` to reflect the new state.
+2.  If new documentation categories are needed, create them using `memory_bank_write`.
+
+### 3. File Structure Conventions
+Maintain the following standard files within the memory bank:
+- `projectBrief.md`: Core requirements and goals.
+- `productContext.md`: Why this project exists and problems it solves.
+- `activeContext.md`: Current work focus and recent changes.
+- `systemPatterns.md`: Architecture, design patterns, and standards.
+- `techContext.md`: Technology stack and setup instructions.
+
+## Mandate
+Do not rely solely on chat history. If information is valuable for the future, **it must be written to the Memory Bank**.
